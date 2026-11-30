@@ -1,2 +1,3 @@
-# mary-njogu-portfolio
-Mary Njogu | Faith, care and animal science portfolio
+# Mary Njogu Portfolio
+
+A portfolio celebrating faith, animal care, and growth.
