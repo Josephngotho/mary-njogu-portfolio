@@ -1,3 +1,3 @@
 # Mary Njogu Portfolio
 
-A portfolio celebrating faith, animal care, and growth.
+A personal portfolio celebrating faith, care and animal science. Open `index.html` in a browser to view the site.

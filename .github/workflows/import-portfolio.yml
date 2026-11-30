@@ -1,0 +1,25 @@
+name: Import portfolio
+on: [push]
+permissions:
+  contents: write
+jobs:
+  import-site:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy the portfolio and original photos
+        run: |
+          set -eu
+          base='https://7ldteyzfxvflwvtdubjnvhxix4.content.toqi.life/v/4/'
+          curl -fsSL --retry 3 "${base}" -o index.html
+          for image in mary-portrait.jpg mary-livestock.jpg mary-team.jpg mary-outdoors.jpg mary-work.jpg; do
+            curl -fsSL --retry 3 "${base}${image}" -o "$image"
+          done
+          python3 -c "from pathlib import Path; assert 'Rooted in faith.' in Path('index.html').read_text(); assert all(Path(n).read_bytes().startswith(bytes.fromhex('ffd8ff')) for n in ['mary-portrait.jpg','mary-livestock.jpg','mary-team.jpg','mary-outdoors.jpg','mary-work.jpg'])"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -f --ignore-unmatch .github/workflows/import-portfolio.yml site-note.txt
+          git add index.html mary-portrait.jpg mary-livestock.jpg mary-team.jpg mary-outdoors.jpg mary-work.jpg
+          git commit -m 'Add website and original photos'
+          git push
